@@ -1,0 +1,11 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and web view tests (macOS)
+        run: swift test
+      - name: Build for iOS
+        run: xcodebuild -scheme Flanvas -destination 'generic/platform=iOS Simulator' build -quiet
